@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Spy Round</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="panel auth-panel" id="authPanel">
+        <p class="eyebrow">Spy Round</p>
+        <h1>Одна сессия, один шпион, один общий вопрос</h1>
+        <p class="muted">
+          Ведущий создаёт комнату, остальные подключаются по коду. У мирных игроков
+          вопрос одинаковый, у шпиона экран остаётся пустым.
+        </p>
+
+        <form id="createForm" class="stack">
+          <label>
+            <span>Твоё имя</span>
+            <input name="name" type="text" maxlength="24" placeholder="Например, Аня" />
+          </label>
+          <button type="submit">Создать сессию</button>
+        </form>
+
+        <div class="divider"><span>или</span></div>
+
+        <form id="joinForm" class="stack">
+          <label>
+            <span>Код комнаты</span>
+            <input name="code" type="text" maxlength="5" placeholder="AB12C" />
+          </label>
+          <label>
+            <span>Твоё имя</span>
+            <input name="name" type="text" maxlength="24" placeholder="Например, Илья" />
+          </label>
+          <button type="submit">Войти в комнату</button>
+        </form>
+      </section>
+
+      <section class="panel hidden" id="gamePanel">
+        <header class="topbar">
+          <div>
+            <p class="eyebrow">Код комнаты</p>
+            <h2 id="sessionCode">-----</h2>
+          </div>
+          <div class="topbar-meta">
+            <span class="pill" id="hostBadge">Игрок</span>
+            <span class="pill" id="playerName">-</span>
+          </div>
+        </header>
+
+        <div class="layout">
+          <section class="card stack">
+            <div class="row">
+              <h3>Игроки</h3>
+              <span class="muted" id="playerCount">0</span>
+            </div>
+            <div class="players" id="playersList"></div>
+          </section>
+
+          <section class="card stack" id="hostControls">
+            <div class="row">
+              <h3>Настройки раунда</h3>
+              <span class="muted">Только для ведущего</span>
+            </div>
+
+            <label>
+              <span>Диапазон чисел</span>
+              <div class="range-row">
+                <input id="numberMin" type="number" min="0" value="1" />
+                <input id="numberMax" type="number" min="1" value="6" />
+              </div>
+            </label>
+            <button id="saveSettingsButton" type="button" class="secondary">Сохранить диапазон</button>
+
+            <label>
+              <span>Архив вопросов, по одному на строку</span>
+              <textarea id="questionArchive" rows="8"></textarea>
+            </label>
+            <button id="saveQuestionsButton" type="button" class="secondary">Сохранить архив</button>
+            <button id="startRoundButton" type="button">Начать новый раунд</button>
+          </section>
+
+          <section class="card stack">
+            <div class="row">
+              <h3>Текущий раунд</h3>
+              <span class="muted" id="roundStatus">Раунд ещё не начат</span>
+            </div>
+
+            <div class="role-box" id="roleBox">
+              <p class="eyebrow">Роль</p>
+              <div class="role-title" id="roleTitle">Ждём старт</div>
+              <p class="muted" id="roleHint">После запуска тут появится твоя роль.</p>
+            </div>
+
+            <div class="number-box">
+              <p class="eyebrow">Твоё число</p>
+              <div class="big-number" id="selectedNumber">-</div>
+              <div class="choices" id="numberChoices"></div>
+            </div>
+
+            <div class="question-box" id="questionBox">
+              <p class="eyebrow">Вопрос</p>
+              <div class="question-text" id="questionText">Вопрос пока скрыт.</div>
+            </div>
+          </section>
+        </div>
+      </section>
+    </main>
+
+    <dialog id="readerDialog">
+      <div class="stack">
+        <p class="eyebrow">Тебя выбрали зачитывающим</p>
+        <h3 id="readerDialogTitle">Прочитай вопрос вслух</h3>
+        <p id="readerDialogText"></p>
+        <button id="closeReaderDialog" type="button">Понял(а)</button>
+      </div>
+    </dialog>
+
+    <div class="toast hidden" id="toast"></div>
+
+    <script src="/app.js" defer></script>
+  </body>
+  </html>

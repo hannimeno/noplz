@@ -1,0 +1,9 @@
+{
+  "name": "spy-round",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal multiplayer spy game",
+  "scripts": {
+    "start": "node server.js"
+  }
+}

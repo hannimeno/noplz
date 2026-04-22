@@ -1,0 +1,275 @@
+:root {
+  color-scheme: light;
+  --bg: #f2efe8;
+  --paper: #fffdf8;
+  --line: #d5cec2;
+  --text: #1f1a16;
+  --muted: #6f6558;
+  --accent: #d45c30;
+  --accent-soft: #f8d6c8;
+  --success: #2a7752;
+  --danger: #8d2f2f;
+  --shadow: 0 18px 60px rgba(43, 32, 22, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(212, 92, 48, 0.12), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(42, 119, 82, 0.12), transparent 24%),
+    var(--bg);
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+}
+
+button {
+  border: 0;
+  border-radius: 16px;
+  padding: 0.95rem 1.2rem;
+  background: var(--accent);
+  color: white;
+  cursor: pointer;
+  transition: transform 0.18s ease, opacity 0.18s ease;
+}
+
+button:hover {
+  transform: translateY(-1px);
+}
+
+button.secondary {
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+input,
+textarea {
+  width: 100%;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+  background: rgba(255, 255, 255, 0.9);
+}
+
+textarea {
+  resize: vertical;
+}
+
+.app-shell {
+  max-width: 1160px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.panel {
+  background: rgba(255, 253, 248, 0.88);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(213, 206, 194, 0.75);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+  padding: 24px;
+}
+
+.auth-panel {
+  max-width: 540px;
+  margin: 8vh auto 0;
+}
+
+.eyebrow {
+  margin: 0 0 0.35rem;
+  font-size: 0.8rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.muted {
+  color: var(--muted);
+}
+
+.stack {
+  display: grid;
+  gap: 14px;
+}
+
+.divider {
+  position: relative;
+  text-align: center;
+  margin: 1rem 0;
+  color: var(--muted);
+}
+
+.divider::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  border-top: 1px solid var(--line);
+}
+
+.divider span {
+  position: relative;
+  padding: 0 12px;
+  background: var(--paper);
+}
+
+.hidden {
+  display: none !important;
+}
+
+.topbar,
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.topbar-meta {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.pill {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 0.45rem 0.75rem;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.layout {
+  display: grid;
+  grid-template-columns: 0.9fr 1.05fr 1.1fr;
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.card {
+  border: 1px solid var(--line);
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 18px;
+}
+
+.players {
+  display: grid;
+  gap: 10px;
+}
+
+.player {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 0.85rem 1rem;
+  border-radius: 16px;
+  background: rgba(248, 214, 200, 0.36);
+}
+
+.status-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--success);
+}
+
+.status-dot.offline {
+  background: var(--line);
+}
+
+.range-row,
+.choices {
+  display: grid;
+  gap: 10px;
+}
+
+.range-row {
+  grid-template-columns: 1fr 1fr;
+}
+
+.choices {
+  grid-template-columns: repeat(auto-fit, minmax(72px, 1fr));
+}
+
+.choice {
+  min-height: 68px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: rgba(255, 255, 255, 0.8);
+  color: var(--text);
+  font-size: 1.2rem;
+}
+
+.choice.active {
+  background: var(--accent);
+  color: white;
+}
+
+.role-box,
+.number-box,
+.question-box {
+  border-radius: 22px;
+  padding: 18px;
+  background: rgba(242, 239, 232, 0.75);
+}
+
+.role-title {
+  font-size: clamp(1.8rem, 5vw, 3rem);
+  font-weight: 700;
+}
+
+.big-number {
+  font-size: clamp(4rem, 12vw, 7.5rem);
+  line-height: 1;
+  font-weight: 800;
+  margin: 0.3rem 0 1rem;
+}
+
+.question-text {
+  font-size: 1.1rem;
+  line-height: 1.55;
+}
+
+dialog {
+  border: 0;
+  border-radius: 24px;
+  padding: 0;
+  width: min(460px, calc(100vw - 32px));
+}
+
+dialog::backdrop {
+  background: rgba(31, 26, 22, 0.45);
+}
+
+dialog .stack {
+  padding: 24px;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%);
+  padding: 0.9rem 1rem;
+  border-radius: 999px;
+  background: var(--text);
+  color: white;
+  box-shadow: var(--shadow);
+}
+
+@media (max-width: 940px) {
+  .layout {
+    grid-template-columns: 1fr;
+  }
+}
